@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  sms-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sms-gateway-all-in-one
+    restart: unless-stopped
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development  # Production için değiştirin
+      - ASPNETCORE_URLS=http://+:80
+    ports:
+      - "5000:80"      # API portu
+      - "27017:27017"  # MongoDB portu (dışarıdan erişim için)
+    volumes:
+      - mongodb_data:/data/db
+      - ./logs:/app/logs
+    networks:
+      - sms-gateway-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  sms-gateway-network:
+    driver: bridge
